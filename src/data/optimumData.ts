@@ -14,6 +14,15 @@ export interface ReviewHighlight {
   sourceLabel: string;
 }
 
+export interface WorkshopPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  group: 'atelier' | 'motoare';
+}
+
 export const WORKSHOP_INFO = {
   brand: 'Optimum Auto Invest',
   shortBrand: 'Optimum Auto Invest',
@@ -48,6 +57,19 @@ export const AUTO_SERVICES: AutoServiceItem[] = [
       'Ulei cu normă exactă OEM & filtre calitate OE',
       'Resetare interval service în computerul de bord',
       'Control scurgeri, nivel lichide, frâne și articulații',
+    ],
+  },
+  {
+    id: 'clima-ac',
+    name: 'Climatizare A/C & Încărcare Freon (TEXA 705R)',
+    subsystem: 'Confort & Climatizare',
+    durationHint: '45 – 60 min',
+    summary:
+      'Încărcare freon R134a, recuperare agent frigorific, testare automată la vacuum și verificare etanșeitate instalație A/C cu stație profesională TEXA Konfort 705R.',
+    checklist: [
+      'Vidare completă și test etanșeitate înainte de încărcare',
+      'Dozare exactă freon R134a și ulei compresor',
+      'Verificare temperatură refulare la gurile de ventilație',
     ],
   },
   {
@@ -97,7 +119,7 @@ export const AUTO_SERVICES: AutoServiceItem[] = [
     summary:
       'Eliminăm bătăile și jocurile din trenul de rulare: brațe, pivoți, capete de bară, bielete antiruliu, bucșe, amortizoare, arcuri și rulmenți de roată.',
     checklist: [
-      'Verificare pe elevator pentru fiecare articulație și pivot',
+      'Verificare pe elevator LAUNCH pentru fiecare articulație',
       'Strângere bucșe la poziția normală de rulare',
       'Control burdufuri planetare și casetă de direcție',
     ],
@@ -108,12 +130,63 @@ export const AUTO_SERVICES: AutoServiceItem[] = [
     subsystem: 'Transmisie & Propulsie',
     durationHint: '4 – 8 ore',
     summary:
-      'Înlocuire kit ambreiaj și volantă cu masă dublă, rulment hidraulic, garnituri chiulasă/carter, termostate, galerie admisie și reparații complexe ale motorului.',
+      'Înlocuire kit ambreiaj și volantă cu masă dublă LuK, garnituri Elring, rectificare și recondiționare chiulasă, strângere la cheie dinamometrică și reparații complexe de motor.',
     checklist: [
-      'Inspecție volantă masă dublă și cilindru receptor hidraulic',
-      'Verificare nivel ulei cutie de viteze manuală/automată',
+      'Montaj volantă masă dublă LuK & garnituri Elring',
+      'Asamblare chiulasă și arbori cu came cu strângere la cuplu',
       'Testare dinamică și verificare etanșeitate post-montaj',
     ],
+  },
+];
+
+export const WORKSHOP_GALLERY: WorkshopPhoto[] = [
+  {
+    id: 'w-audi-ac',
+    src: './images/workshop/audi-texa-ac.jpg',
+    alt: 'Audi A6 negru în atelierul Optimum Auto conectat la stația A/C TEXA Konfort 705R',
+    title: 'Climatizare A/C · TEXA Konfort 705R',
+    caption: 'Audi A6 conectat la stația automată TEXA 705R pentru testare și încărcare freon R134a.',
+    group: 'atelier',
+  },
+  {
+    id: 'w-bmw-lift',
+    src: './images/workshop/bmw-elevator-launch.jpg',
+    alt: 'BMW Seria 3 ridicat pe elevator LAUNCH 4000 kg în hala Optimum Auto',
+    title: 'Hală dotată cu elevatoare LAUNCH 4t',
+    caption: 'BMW Seria 3 pe elevator hidraulic LAUNCH în timpul verificării de tren de rulare și revizie.',
+    group: 'atelier',
+  },
+  {
+    id: 'w-volanta-luk',
+    src: './images/workshop/volanta-luk-montaj.jpg',
+    alt: 'Montaj volantă cu masă dublă LuK și blocaj de distribuție pe motor desfăcut',
+    title: 'Montaj volantă masă dublă LuK',
+    caption: 'Asamblare motor cu volantă nouă cu masă dublă LuK și cală de blocare distribuție.',
+    group: 'motoare',
+  },
+  {
+    id: 'w-motor-elring',
+    src: './images/workshop/motor-distributie-elring.jpg',
+    alt: 'Motor în montaj cu cheie dinamometrică, schemă de strângere și garnituri Elring',
+    title: 'Asamblare cu cheie dinamometrică & Elring',
+    caption: 'Strângere chiulasă după fișa de cuplu OEM, cu cheie dinamometrică și garnituri Elring.',
+    group: 'motoare',
+  },
+  {
+    id: 'w-chiulasa-came',
+    src: './images/workshop/motor-chiulasa-came.jpg',
+    alt: 'Chiulasă curățată cu doi arbori cu came și variatoare montate pe banc',
+    title: 'Chiulasă DOHC recondiționată pe banc',
+    caption: 'Chiulasă curățată integral, pregătită cu lagărele și arborii cu came verificați.',
+    group: 'motoare',
+  },
+  {
+    id: 'w-variatoare',
+    src: './images/workshop/motor-variatoare-sus.jpg',
+    alt: 'Vedere de sus asupra variatoarelor de distribuție și arborilor cu came',
+    title: 'Sincronizare variatoare fază distribuție',
+    caption: 'Control de precizie la montajul roților variatoare de distribuție și arborilor cu came.',
+    group: 'motoare',
   },
 ];
 

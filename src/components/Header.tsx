@@ -11,8 +11,9 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { href: '#servicii', label: 'Servicii', mobileLabel: 'Servicii Atelier' },
+  { href: '#galerie', label: 'Galerie', mobileLabel: 'Galerie reală din atelier' },
   { href: '#proces', label: 'Proces', mobileLabel: 'Cum lucrăm (4 pași)' },
-  { href: '#recenzii', label: 'Recenzii', mobileLabel: 'Reputație Google 5.0' },
+  { href: '#recenzii', label: 'Recenzii', mobileLabel: 'Evaluări Google 4.7' },
   { href: '#contact', label: 'Contact', mobileLabel: 'Orar, Adresă & Hartă' },
 ];
 

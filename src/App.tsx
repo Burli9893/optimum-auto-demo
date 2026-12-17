@@ -8,6 +8,7 @@ import MobileActionBar from './components/MobileActionBar';
 import OptimumEmblem from './components/OptimumEmblem';
 import ProcessAndReviewsSection from './components/ProcessAndReviewsSection';
 import ServicesSection from './components/ServicesSection';
+import WorkshopGallerySection from './components/WorkshopGallerySection';
 import { AutoServiceItem, WORKSHOP_INFO } from './data/optimumData';
 import { useScrollProgress } from './hooks/useReveal';
 import { getLiveScheduleStatus } from './utils/schedule';
@@ -95,6 +96,7 @@ export default function App() {
           selectedServiceId={selectedServiceId}
           onSelectService={handleSelectService}
         />
+        <WorkshopGallerySection />
         <ProcessAndReviewsSection />
         <ContactSection
           selectedServiceId={selectedServiceId}

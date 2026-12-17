@@ -10,11 +10,11 @@ interface HeroProps {
 
 const MARQUEE_SERVICES = [
   'Revizie periodică Ulei & Filtre',
+  'Încărcare freon & Climă A/C (TEXA 705R)',
   'Diagnoză computerizată multimarcă',
   'Schimb discuri, plăcuțe & etriere',
   'Kit Distribuție curea și lanț',
-  'Suspensie, pivoți & casetă direcție',
-  'Ambreiaj, volantă & mecanică motor',
+  'Ambreiaj, volantă LuK & recondiționare motor',
   'Strada Sfântul Ioan nr. 1A, Iași',
 ];
 
@@ -49,19 +49,19 @@ export default function Hero({ scheduleStatus }: HeroProps) {
       onPointerLeave={handlePointerLeave}
       className="relative overflow-hidden border-b border-white/10 bg-asphalt text-white"
     >
-      {/* Full-bleed dark workshop bay backdrop + soft directional scrim */}
+      {/* Full-bleed real workshop photo backdrop + soft directional dark scrim */}
       <img
-        src="./images/hero-workshop.jpg"
+        src="./images/workshop/audi-texa-ac.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-25"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(100deg, rgba(18, 20, 23, 0.96) 0%, rgba(18, 20, 23, 0.86) 52%, rgba(18, 20, 23, 0.72) 100%)',
+            'linear-gradient(100deg, rgba(18, 20, 23, 0.96) 0%, rgba(18, 20, 23, 0.87) 52%, rgba(18, 20, 23, 0.72) 100%)',
         }}
       />
 
@@ -140,7 +140,7 @@ export default function Hero({ scheduleStatus }: HeroProps) {
           </dl>
         </div>
 
-        {/* Right Editorial Workshop Photo + Real Brand Crest */}
+        {/* Right Editorial Real Workshop Photo + Real Brand Crest */}
         <div className="lg:col-span-6">
           <div
             className="overflow-hidden rounded-3xl border border-white/15 bg-gunmetal/90 p-3.5 shadow-2xl backdrop-blur-sm sm:p-5"
@@ -151,11 +151,11 @@ export default function Hero({ scheduleStatus }: HeroProps) {
           >
             <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-asphalt">
               <img
-                src="./images/hero-workshop.jpg"
-                alt="Atelier service auto cu elevator hidraulic și scule organizate"
-                width={1408}
-                height={768}
-                className="aspect-[16/10] w-full object-cover"
+                src="./images/workshop/audi-texa-ac.jpg"
+                alt="Audi A6 negru în atelierul Optimum Auto Invest Iași cu stația A/C TEXA 705R"
+                width={1400}
+                height={1172}
+                className="aspect-[16/11] w-full object-cover object-center"
               />
             </div>
 

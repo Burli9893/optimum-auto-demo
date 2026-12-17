@@ -9,10 +9,16 @@ Document intern creat conform regulii de aur a proiectului pentru a ști exact *
 - **Emblema reală decupată fără fundal:**
   - `public/images/logo-full-clean.png` (`520x469` PNG transparent cu textul complet `OPTIMUM AUTO INVEST`).
   - `public/images/logo-shield-clean.png` (`260x212` PNG transparent doar scutul, folosit în navbar-ul compact pe un singur rând alături de textul clar `Optimum Auto Invest · Service Auto Iași`).
-- **Hero cu fotografie de atelier + rotițe discrete în fundal:**
-  - `public/images/hero-workshop.jpg` este randată pe toată lățimea Hero-ului cu gradient de lizibilitate + card editorial în dreapta împreună cu `logo-full-clean.png`.
+- **Hero cu fotografie reală de atelier + rotițe discrete pe fundal:**
+  - `public/images/workshop/audi-texa-ac.jpg` (fotografie reală cu Audi A6 negru, plăcuța `OPTIMUM AUTO` și stația A/C `TEXA Konfort 705R`) este randată pe toată lățimea Hero-ului cu gradient de lizibilitate + card editorial în dreapta împreună cu `logo-full-clean.png`.
   - `src/components/HeroGearBackdrop.tsx` adaugă două rotițe metalice subțiri pe fundal care se rotesc lent (`42s`/`56s`), respectând automat `prefers-reduced-motion: reduce`.
-  - Animațiile interactive de piese au fost eliminate în favoarea fotografiei reale de atelier pentru un aspect autentic, matur și anti-AI-slop.
+- **Galerie reală din atelier (`public/images/workshop/` — 6 fotografii optimizate <=1400px):**
+  1. `audi-texa-ac.jpg` — Climatizare A/C pe Audi A6 cu stație TEXA Konfort 705R (R134a).
+  2. `bmw-elevator-launch.jpg` — Hală service cu elevatoare LAUNCH 4000 kg și BMW Seria 3 la lucru.
+  3. `volanta-luk-montaj.jpg` — Montaj volantă cu masă dublă LuK și blocaj distribuție.
+  4. `motor-distributie-elring.jpg` — Asamblare motor cu cheie dinamometrică, fișă de cuplu și garnituri Elring.
+  5. `motor-chiulasa-came.jpg` — Chiulasă DOHC curățată integral și arbori cu came.
+  6. `motor-variatoare-sus.jpg` — Sincronizare și control variatoare de fază distribuție.
 
 ---
 
