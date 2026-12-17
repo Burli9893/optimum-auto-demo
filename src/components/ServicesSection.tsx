@@ -1,29 +1,21 @@
-import { ArrowRight, Check, CheckCircle2, Clock } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, Clock, Wrench } from 'lucide-react';
 import { useState } from 'react';
-import { AUTO_SERVICES, AutoServiceItem, MechanicalSystem } from '../data/optimumData';
+import { AUTO_SERVICES, AutoServiceItem } from '../data/optimumData';
 import { useReveal } from '../hooks/useReveal';
-import { buildGearPath } from './AutoPartsStage';
 
 interface ServicesSectionProps {
   selectedServiceId: string;
   onSelectService: (svc: AutoServiceItem) => void;
-  onPreviewPart: (part: MechanicalSystem) => void;
-  scrollProgress: number;
 }
-
-const HEADER_GEAR_PATH = buildGearPath(24, 24, 21, 15, 10, 0);
 
 export default function ServicesSection({
   selectedServiceId,
   onSelectService,
-  onPreviewPart,
-  scrollProgress,
 }: ServicesSectionProps) {
   const [activeBayId, setActiveBayId] = useState<string>(AUTO_SERVICES[0].id);
   const { ref, visible } = useReveal<HTMLElement>();
 
   const activeBay = AUTO_SERVICES.find((s) => s.id === activeBayId) ?? AUTO_SERVICES[0];
-  const scrollGearAngle = Math.round(scrollProgress * 240);
 
   return (
     <section
@@ -38,37 +30,24 @@ export default function ServicesSection({
               Servicii mecanice &amp; diagnoză în atelier
             </h2>
             <p className="mt-2.5 text-base leading-relaxed text-ink-muted">
-              Selectează postul de lucru pentru a vedea exact ce verificăm înainte și în timpul
-              intervenției.
+              Selectează intervenția pentru a vedea exact ce verificăm pe elevator sau cu testerul
+              înainte de montaj.
             </p>
           </div>
 
-          {/* Minimalist Scroll-Linked Timing Gear Dial */}
           <div className="hidden items-center gap-3 rounded-2xl border border-border-warm bg-chalk px-4 py-2.5 sm:inline-flex">
-            <svg
-              width="36"
-              height="36"
-              viewBox="0 0 48 48"
-              fill="none"
-              aria-hidden="true"
-              style={{
-                transform: `rotate(${scrollGearAngle}deg)`,
-                transition: 'transform 120ms linear',
-              }}
-            >
-              <path d={HEADER_GEAR_PATH} fill="#121417" stroke="#555B66" strokeWidth="1.5" />
-              <circle cx="24" cy="24" r="7" fill="#D94E1F" />
-            </svg>
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-asphalt text-copper">
+              <Wrench className="h-4 w-4" aria-hidden="true" />
+            </span>
             <div className="text-xs">
-              <p className="font-semibold text-ink-main">Posturi multimarcă</p>
-              <p className="tabular-data text-ink-muted">{AUTO_SERVICES.length} linii dedicate</p>
+              <p className="font-semibold text-ink-main">Service multimarcă</p>
+              <p className="tabular-data text-ink-muted">{AUTO_SERVICES.length} linii de lucru</p>
             </div>
           </div>
         </div>
 
         {/* Interactive Workshop Bay Switcher + Technical Detail Panel */}
         <div className="mt-8 grid gap-6 lg:grid-cols-12">
-          {/* Left Bay Selector (Horizontal Scroll on Phone, Clean Stack on Desktop) */}
           <div
             role="tablist"
             aria-label="Selectează tipul de intervenție auto"
@@ -83,10 +62,7 @@ export default function ServicesSection({
                   type="button"
                   role="tab"
                   aria-selected={isViewed}
-                  onClick={() => {
-                    setActiveBayId(svc.id);
-                    onPreviewPart(svc.heroPart);
-                  }}
+                  onClick={() => setActiveBayId(svc.id)}
                   className={`flex min-h-[48px] shrink-0 items-center justify-between gap-3 whitespace-nowrap rounded-xl border px-4 py-3 text-left transition-colors lg:w-full lg:whitespace-normal ${
                     isViewed
                       ? 'border-asphalt bg-asphalt text-white'
@@ -119,7 +95,6 @@ export default function ServicesSection({
             })}
           </div>
 
-          {/* Right Detailed Bay Specification Card */}
           <div
             role="tabpanel"
             aria-label={activeBay.name}

@@ -8,7 +8,7 @@ import MobileActionBar from './components/MobileActionBar';
 import OptimumEmblem from './components/OptimumEmblem';
 import ProcessAndReviewsSection from './components/ProcessAndReviewsSection';
 import ServicesSection from './components/ServicesSection';
-import { AutoServiceItem, MechanicalSystem, WORKSHOP_INFO } from './data/optimumData';
+import { AutoServiceItem, WORKSHOP_INFO } from './data/optimumData';
 import { useScrollProgress } from './hooks/useReveal';
 import { getLiveScheduleStatus } from './utils/schedule';
 
@@ -23,7 +23,6 @@ const DEFAULT_PREFS: CookiePreferences = {
 
 export default function App() {
   const [selectedServiceId, setSelectedServiceId] = useState<string>('');
-  const [activePart, setActivePart] = useState<MechanicalSystem>('brakes');
   const [legalTab, setLegalTab] = useState<LegalTab>(null);
   const [cookiePrefs, setCookiePrefs] = useState<CookiePreferences>(DEFAULT_PREFS);
   const [showBanner, setShowBanner] = useState(false);
@@ -77,7 +76,6 @@ export default function App() {
 
   function handleSelectService(svc: AutoServiceItem) {
     setSelectedServiceId(svc.id);
-    setActivePart(svc.heroPart);
   }
 
   return (
@@ -92,16 +90,10 @@ export default function App() {
       <Header scheduleStatus={scheduleStatus} scrollProgress={scrollProgress} />
 
       <main id="main-content">
-        <Hero
-          scheduleStatus={scheduleStatus}
-          activePart={activePart}
-          onChangePart={setActivePart}
-        />
+        <Hero scheduleStatus={scheduleStatus} />
         <ServicesSection
           selectedServiceId={selectedServiceId}
           onSelectService={handleSelectService}
-          onPreviewPart={setActivePart}
-          scrollProgress={scrollProgress}
         />
         <ProcessAndReviewsSection />
         <ContactSection
@@ -117,8 +109,8 @@ export default function App() {
       <footer className="border-t border-white/10 bg-asphalt py-10 text-xs text-slate-300">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center">
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <a href="#acasa" aria-label="Înapoi sus — Optimum Auto Service">
-              <OptimumEmblem inverted />
+            <a href="#acasa" aria-label="Înapoi sus — Optimum Auto Invest">
+              <OptimumEmblem variant="compact" inverted />
             </a>
             <div className="space-y-1">
               <p className="font-display text-sm font-bold text-white">

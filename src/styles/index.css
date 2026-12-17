@@ -50,8 +50,7 @@ body {
   scrollbar-width: none;
 }
 
-/* Kinetic Automotive Hardware Animations (pure mechanical CSS) */
-@keyframes rotor-spin {
+@keyframes gear-slow-cw {
   from {
     transform: rotate(0deg);
   }
@@ -60,44 +59,12 @@ body {
   }
 }
 
-@keyframes gear-cw {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes gear-ccw {
+@keyframes gear-slow-ccw {
   from {
     transform: rotate(360deg);
   }
   to {
     transform: rotate(0deg);
-  }
-}
-
-@keyframes piston-stroke {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(38px);
-  }
-}
-
-@keyframes rod-tilt {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(8deg);
-  }
-  75% {
-    transform: rotate(-8deg);
   }
 }
 
@@ -110,32 +77,12 @@ body {
   }
 }
 
-.mech-rotor {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: rotor-spin 9s linear infinite;
+.mech-gear-slow-cw {
+  animation: gear-slow-cw 42s linear infinite;
 }
 
-.mech-gear-cw {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: gear-cw 9s linear infinite;
-}
-
-.mech-gear-ccw {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: gear-ccw 6s linear infinite;
-}
-
-.mech-piston {
-  animation: piston-stroke 1.8s ease-in-out infinite;
-}
-
-.mech-rod {
-  transform-box: fill-box;
-  transform-origin: 50% 10%;
-  animation: rod-tilt 1.8s ease-in-out infinite;
+.mech-gear-slow-ccw {
+  animation: gear-slow-ccw 56s linear infinite;
 }
 
 .marquee-track {
@@ -165,11 +112,8 @@ body {
     transform: none;
     transition: none;
   }
-  .mech-rotor,
-  .mech-gear-cw,
-  .mech-gear-ccw,
-  .mech-piston,
-  .mech-rod,
+  .mech-gear-slow-cw,
+  .mech-gear-slow-ccw,
   .marquee-track {
     animation: none !important;
   }

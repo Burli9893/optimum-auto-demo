@@ -23,7 +23,7 @@ export default function Header({ scheduleStatus, scrollProgress }: HeaderProps) 
     <header className="sticky top-0 z-40 border-b border-border-warm bg-sheet/95 backdrop-blur-md">
       {/* Transparent Demo Strip */}
       <div className="border-b border-white/10 bg-asphalt px-3 py-1.5 text-center text-xs leading-snug text-slate-200 sm:px-4">
-        Concept demo propus pentru <span className="font-semibold text-white">Optimum Auto Service Iași</span> ·
+        Concept demo propus pentru <span className="font-semibold text-white">Optimum Auto Invest Iași</span> ·
         Prezentare programări &amp; atelier
       </div>
 

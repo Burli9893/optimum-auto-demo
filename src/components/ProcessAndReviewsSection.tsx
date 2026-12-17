@@ -41,7 +41,7 @@ export default function ProcessAndReviewsSection() {
         </div>
       </section>
 
-      {/* Verified 5.0★ Reputation Summary */}
+      {/* Verified 4.7★ Reputation Summary */}
       <section
         id="recenzii"
         className="border-b border-border-warm bg-sheet py-16 text-ink-main sm:py-20"
@@ -50,10 +50,11 @@ export default function ProcessAndReviewsSection() {
           <div className="flex flex-col justify-between gap-4 border-b border-border-warm pb-6 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-bold tracking-tight text-ink-main sm:text-4xl">
-                De ce șoferii din Iași recomandă Optimum Auto Service
+                De ce șoferii din Iași recomandă {WORKSHOP_INFO.brand}
               </h2>
               <p className="mt-2.5 text-base text-ink-muted">
-                Puncte apreciate constant în evaluările publice de pe Google Maps.
+                Puncte apreciate constant în evaluările publice de pe Google Maps și directoarele
+                auto locale.
               </p>
             </div>
 

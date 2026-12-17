@@ -1,5 +1,3 @@
-export type MechanicalSystem = 'brakes' | 'timing' | 'engine';
-
 export interface AutoServiceItem {
   id: string;
   name: string;
@@ -7,7 +5,6 @@ export interface AutoServiceItem {
   durationHint: string;
   summary: string;
   checklist: string[];
-  heroPart: MechanicalSystem;
 }
 
 export interface ReviewHighlight {
@@ -18,8 +15,8 @@ export interface ReviewHighlight {
 }
 
 export const WORKSHOP_INFO = {
-  brand: 'Optimum Auto Service',
-  shortBrand: 'Optimum Auto',
+  brand: 'Optimum Auto Invest',
+  shortBrand: 'Optimum Auto Invest',
   legalName: 'OPTIMUM AUTO INVEST S.R.L.',
   cui: '47963864',
   city: 'Iași',
@@ -29,14 +26,14 @@ export const WORKSHOP_INFO = {
   phoneDisplay: '0769 205 957',
   phoneHref: 'tel:+40769205957',
   whatsappHref: 'https://wa.me/40769205957',
-  googleRating: '5.0',
+  googleRating: '4.7',
   mapsQueryUrl:
     'https://www.google.com/maps/search/?api=1&query=Strada+Sfantul+Ioan+1A+Iasi+Optimum+Auto+Service',
   mapsEmbedUrl:
     'https://www.google.com/maps?q=Strada+Sf%C3%A2ntul+Ioan+1A,+Ia%C8%99i&output=embed',
   headline: 'Mecanică precisă, diagnoză corectă și deviz clar — în Iași.',
   subheadline:
-    'Service auto multimarcă pe Strada Sfântul Ioan nr. 1A. Verificăm tehnic problema înainte de comandă, explicăm clar fiecare piesă înlocuită și lucrăm curat, la programări punctuale.',
+    'Optimum Auto Invest — service auto multimarcă pe Strada Sfântul Ioan nr. 1A. Verificăm tehnic problema înainte de comandă, explicăm clar fiecare piesă înlocuită și lucrăm curat, la programări punctuale.',
 };
 
 export const AUTO_SERVICES: AutoServiceItem[] = [
@@ -52,7 +49,6 @@ export const AUTO_SERVICES: AutoServiceItem[] = [
       'Resetare interval service în computerul de bord',
       'Control scurgeri, nivel lichide, frâne și articulații',
     ],
-    heroPart: 'engine',
   },
   {
     id: 'diagnoza',
@@ -66,7 +62,6 @@ export const AUTO_SERVICES: AutoServiceItem[] = [
       'Testare injectoare, presiune rampă, EGR și turbină',
       'Verificare baterie, alternator și încărcare 12V',
     ],
-    heroPart: 'engine',
   },
   {
     id: 'franare',
@@ -80,7 +75,6 @@ export const AUTO_SERVICES: AutoServiceItem[] = [
       'Verificare grosime disc și echilibru punte spate/față',
       'Testare punct de fierbere lichid frână DOT4',
     ],
-    heroPart: 'brakes',
   },
   {
     id: 'distributie',
@@ -94,7 +88,6 @@ export const AUTO_SERVICES: AutoServiceItem[] = [
       'Înlocuire pompă apă, simeringuri și curea accesorii',
       'Aerisire instalație răcire și test temperatură lucru',
     ],
-    heroPart: 'timing',
   },
   {
     id: 'suspensie',
@@ -108,7 +101,6 @@ export const AUTO_SERVICES: AutoServiceItem[] = [
       'Strângere bucșe la poziția normală de rulare',
       'Control burdufuri planetare și casetă de direcție',
     ],
-    heroPart: 'brakes',
   },
   {
     id: 'ambreiaj-motor',
@@ -122,7 +114,6 @@ export const AUTO_SERVICES: AutoServiceItem[] = [
       'Verificare nivel ulei cutie de viteze manuală/automată',
       'Testare dinamică și verificare etanșeitate post-montaj',
     ],
-    heroPart: 'timing',
   },
 ];
 
@@ -152,23 +143,23 @@ export const PROCESS_STEPS = [
 export const REVIEW_HIGHLIGHTS: ReviewHighlight[] = [
   {
     id: 'rev-1',
-    aspect: 'Diagnostic rapid și la obiect',
+    aspect: 'Diagnostic rapid și intervenții dificile',
     summary:
-      'Clienții din Iași evidențiază identificarea corectă a defectului din prima vizită, fără înlocuiri inutile de piese.',
-    sourceLabel: 'Profil Google Maps · 5.0 / 5',
+      'Evaluările publice apreciază promptitudinea în diagnosticare și seriozitatea inclusiv la mașini mai vechi sau cu defecțiuni greu de depistat.',
+    sourceLabel: 'Evaluări Google Maps · 4.7 / 5',
   },
   {
     id: 'rev-2',
-    aspect: 'Comunicare clară și seriozitate',
+    aspect: 'Transparență și explicații pe înțeles',
     summary:
-      'Personal amabil care explică pe înțeles problema tehnică, arată piesele uzate și respectă termenul stabilit.',
-    sourceLabel: 'Recenzii clienți Iași · 5.0 / 5',
+      'Clienții menționează constant comunicarea deschisă, personalul amabil și faptul că fiecare lucrare este explicată clar înainte de montaj.',
+    sourceLabel: 'Selecție Firma de Aur & Șoimii Auto-moto',
   },
   {
     id: 'rev-3',
-    aspect: 'Lucrări curate și preț corect',
+    aspect: 'Calitate menținută în Iași',
     summary:
-      'Raport corect între calitatea pieselor montate, atenția la montaj și prețul final comunicat transparent.',
-    sourceLabel: 'Optimum Auto Service · Iași',
+      'Inclus în topurile locale de calitate (Firma de Aur & Șoimii Auto-moto) pe baza recenziilor reale ale șoferilor care revin la atelier.',
+    sourceLabel: 'Optimum Auto Invest S.R.L.',
   },
 ];
